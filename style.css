@@ -111,67 +111,90 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:380px),(max-height:675px){.shareBody{padding:20px 12px 16px;gap:10px}.tools .action{font-size:13px}#sheet h2{margin-inline:40px;font-size:clamp(21px,5.9vw,24px)}}
 @media(max-height:460px){#sharePreview{height:clamp(84px,27svh,120px)}.shareBody{gap:7px;padding-block:12px}}
 @media(max-width:340px){.tools .action svg{display:none}}
-/* All twelve originals share the same 1199 × 1100 canvas. Continue its
-   ambient light past the edges without changing the saved or shared PNG. */
+/* One painting on the entire open page. The alpha mask only describes
+   the shared outline of the frame, cord and letter in the 1199 × 1100 SVG. */
 @media screen and (min-width:900px) {
   #gift[open] {
     min-height:100svh;
     overflow:clip;
-    padding-block:max(0px,calc(50svh - 588px));
-    background:radial-gradient(ellipse 66% 82% at 50% 31%,#14221f 20%,#0d1a19 68%,#081211);
+    padding-block:max(0px,calc(50svh - min(588px, 43.58vw + 38px)));
+    background-color:#061c19;
+    background-image:
+      radial-gradient(ellipse 42% 52% at 45% 45%,#daa44922,transparent 90%),
+      linear-gradient(180deg,#010c0c29,transparent 28%,transparent 72%,#01090742),
+      url("./winter-forest.webp");
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
   }
-  .present > figure {overflow:visible}
+  /* Keep the glass ornament in the left gutter on 4:3 and 16:10 displays.
+     For portrait windows use the opposite, quieter portion of the scene. */
+  @media (min-aspect-ratio:13/10) and (max-aspect-ratio:17/10) {
+    #gift[open] {background-position:center,center,16% center}
+  }
+  @media (max-aspect-ratio:1299/1000) {
+    #gift[open] {background-position:center,center,78% center}
+  }
+  .present {container-type:inline-size;max-width:95%}
+  .present .desktop {
+    --edge:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201199%201100'%20preserveAspectRatio='none'%3E%20%3Cpath%20fill-rule='evenodd'%20d='%20M31.6%20173.5%20L101.8%20110.6%20L104%20110.6%20Q112%20102%20121%2098%20Q132%2091.5%20138.6%2092.4%20C157%2092.5%20162%2095.1%20179.4%20110.7%20L247%20111.2%20Q266%20106.3%20278%20105%20L311%2099.5%20C323%2086.8%20341%2079.4%20360%2079.3%20C381%2079.3%20396%2086%20409%2099.3%20L451%20106.3%20L475%20111.3%20L596%20110.7%20L619%20109.9%20L690.8%20173.1%20L692.7%20154.4%20L695.4%20150.7%20L695.8%20142.1%20L701.3%20138.3%20L704.6%20135%20L744%20134%20L760%20132.2%20L784%20130.7%20L801%20130.4%20L836%20128%20L848%20126.7%20L850%20125%20L854%20126%20L858%20125.1%20L862%20127.4%20L875%20126%20L882%20126.6%20L888%20124.6%20L896%20124%20L906%20125.4%20L917%20126.3%20L932%20125.6%20L959%20124.1%20L969%20127.3%20L981%20127.1%20L984%20128%20L1001%20124.8%20L1007%20125.5%20L1019%20123.6%20L1024%20120.5%20L1032%20119.5%20L1072%20117.9%20L1096%20116.9%20L1134%20114.2%20L1142%20121.7%20L1175%20119%20L1182%20123.3%20L1184%20136%20L1184.9%20154%20L1185%20226%20L1186%20251%20L1185.6%20323%20L1186.3%20391%20L1187%20443%20L1187%20496%20L1187.9%20525%20L1185.6%20545%20L1186%20561%20L1188%20591%20L1187.8%20686%20L1186.7%20711%20L1189.2%20726%20L1189.3%20758%20L1187.3%20791%20L1186%20809%20L1186.8%20825%20L1186%20838%20L1186.4%20867%20L1185%20921%20L1185.1%20951%20L1185.6%20967%20L1182%20972.6%20L1179%20976%20L1169%20976.8%20L1164%20978.8%20L1158.7%20978%20L1155.4%20982.4%20L1155.2%20995%20L1153.2%201009%20L1151%201016%20L1146%201020%20L1135%201020.6%20L1129%201019.6%20L1118%201020.4%20L1107%201018.3%20L1110%201014%20L1102%201016.6%20L1093%201016%20L1087%201018.7%20L1080%201017%20L1075%201018.5%20L1064%201017.8%20L1057%201019%20L1044%201018%20L1036%201016.9%20L1029%201017.6%20L1017%201016.5%20L987%201016.3%20L973%201015%20L959%201026.5%20L951.6%201030.9%20L943.6%201024%20L938.6%201022.7%20L934%201017%20L927%201015.6%20L924%201017.2%20L916%201015.2%20L881%201014%20L865%201013.4%20L845%201013.1%20L835.1%201024.5%20L832.6%201029.3%20L828.5%201031%20L822.4%201042%20L819.6%201044.2%20L819.7%201040.3%20L815.9%201046.7%20L813.1%201053%20L810%201052.8%20L808.4%201057.1%20L804.3%201056.9%20L801.8%201058%20L801.2%201053.4%20L797.5%201049.5%20L797.9%201047.6%20L802%201046.4%20Q817%201037.2%20834.2%201012.8%20L806.6%201013%20L791%201012.8%20L776%201011.8%20L765%201009.5%20L758.5%201010.4%20L753.2%201007.7%20L746.9%201003.4%20L739%201002.2%20L719%201001.8%20L708%201000.7%20L696%201001%20L691%20995.4%20L687.4%20994.8%20L686.8%20986%20L688.3%20958.3%20L595.8%201041.1%20L405%201041.7%20L389.1%201045.8%20L383%201045.9%20L361.4%201061.4%20L342.5%201047.9%20L328%201044.5%20L311%201041.4%20L124.7%201041.2%20L30.9%20955.6%20L31.7%20672.4%20L31.1%20667.1%20L31.6%20662%20L31.5%20418.6%20C19%20402%2015.9%20384.6%2017.5%20369.9%20Q19.4%20355.3%2031.7%20333.9%20L31.9%20212.7%20L30.1%20206.8%20L27%20198.6%20L25.1%20191.3%20L24.8%20185.2%20L31.6%20185.6%20Z'/%3E%20%3C/svg%3E");
+    -webkit-mask:var(--edge) center / 100% 100% no-repeat;
+    mask:var(--edge) center / 100% 100% no-repeat;
+  }
+  .present > figure {
+    overflow:visible;
+    filter:drop-shadow(0 14px 16px #010507c2) drop-shadow(0 1px 5px #0e0805a6);
+  }
+  .present > figure::before,.present > figure::after {
+    position:absolute;
+    top:3.9%;
+    transform:translateY(-50%);
+    white-space:pre;
+    pointer-events:none;
+    text-shadow:0 2px 6px #000;
+  }
   .present > figure::before {
+    content:"ACHIEVEMENT UNLOCKED  ·  2026";
+    right:52%;
+    color:#f6d28b;
+    font:500 1.61cqw/1 system-ui,sans-serif;
+    letter-spacing:.225em;
+  }
+  .present > figure::after {
+    content:"КОЛЛЕКЦИЯ КОМАНДНЫХ АЧИВОК";
+    left:59.9%;
+    color:#ffefcf;
+    font:550 1.11cqw/1 system-ui,sans-serif;
+    letter-spacing:.30em;
+  }
+  .present::before {
     content:"";
     position:absolute;
-    inset:0 -50%;
-    z-index:-1;
-    pointer-events:none;
-    /* The edges of the original sit at 25% and 75% of this wider layer. */
-    background:
-      radial-gradient(ellipse 16% 21% at 26% 12%,#985d1642,transparent),
-      radial-gradient(ellipse 6% 10% at 25% 21%,#87754424,transparent),
-      radial-gradient(ellipse 4% 6% at 25% 76%,#85621c4d,transparent),
-      radial-gradient(ellipse 14% 27% at 25% 87%,#59401938,transparent),
-      radial-gradient(ellipse 23% 34% at 75% 4%,#324b495c,transparent),
-      radial-gradient(ellipse 5% 5% at 75% 13%,#8762182e,transparent),
-      radial-gradient(ellipse 13% 23% at 75% 44%,#6a48243b,transparent),
-      radial-gradient(ellipse 4% 5% at 74% 66.5%,#976e2470,transparent),
-      radial-gradient(ellipse 13% 29% at 75% 71%,#704d1536,transparent),
-      radial-gradient(ellipse 44% 88% at 50% 54%,#121617 53%,transparent);
-    -webkit-mask-image:linear-gradient(transparent,black 9%,black 88%,transparent);
-    mask-image:linear-gradient(transparent,black 9%,black 88%,transparent);
-  }
-  .present .desktop {
-    /* Only the empty corners allow a wider feather. Avoid the gold
-       title, frame, tassel and the narrow edge beside the parchment. */
-    --fade:
-      linear-gradient(90deg,transparent,black 1.25%,black 99.3%,transparent),
-      linear-gradient(transparent,black 2.4%, black 97%,transparent 99.95%),
-      radial-gradient(ellipse 7.5% 16% at top left,transparent 30%,black),
-      radial-gradient(ellipse 3.35% 11.6% at top right,transparent 23%,black),
-      linear-gradient(to top right,transparent 3.2%,black 6.8%),
-      linear-gradient(to top left,transparent 3.2%,black 5.3%),
-      radial-gradient(ellipse 27% 6.6% at bottom right,transparent 12%,black);
-    -webkit-mask-image:var(--fade);
-    -webkit-mask-composite:source-in;
-    mask-image:var(--fade);
-    mask-composite:intersect;
+    top:3.58cqw;
+    transform:translateY(-50%);
+    left:50.6%;
+    width:6.7%;
+    height:.82cqw;
+    background:#eebd74;
+    clip-path:polygon(0 50%,43% 42%,48% 31%,50% 0,52% 31%,57% 42%,100% 50%,57% 58%,52% 69%,50% 100%,48% 69%,43% 58%);
   }
   .ready .present > footer {
     border-color:transparent;
     background:transparent;
     backdrop-filter:none;
   }
-  /* When the bar floats over the letter, keep controls legible on scroll. */
+  .ready .present > footer .action {box-shadow:0 4px 16px #0107069c}
   @media (max-height:920px) {
-    .ready .present > footer::before {
-      content:"";
-      position:absolute;
-      inset:-20px -50vw 0;
-      z-index:-1;
-      background:linear-gradient(transparent,#081211e0 52%,#081211);
-      pointer-events:none;
+    .present {width:min(100%,clamp(706px,calc((100svh - 68px) * 1.09),912px))}
+    .ready .present > footer {padding-block:5px 11px}
+  }
+  @media (max-height:715px) {
+    .ready .present > footer {
+      width:max-content;
+      margin-inline:auto;
+      padding-inline:13px;
+      border-radius:36px;
+      background:#081a18f5;
     }
   }
 }
