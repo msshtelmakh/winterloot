@@ -211,3 +211,61 @@ body:has(dialog[open]){overflow:hidden}
   #welcome.busy .foil{animation:waiting 1.65s ease-in-out infinite}
   @keyframes waiting{0%{background-position:110% 50%}100%{background-position:-10% 50%}}
 }
+/* The banner covers rows 0–69 of the same artwork as the 692 px card.
+   Match their scale and overlap the shared row, including at fractional zoom. */
+@media screen and (max-width:899px) {
+  .mobile {
+    position:relative;
+    overflow:hidden;
+    --unit:min(1vw,6.92px);
+    background:#131916 linear-gradient(115deg,#1d1c18,#101b1b 75%) top / 100% calc(10 * var(--unit)) no-repeat;
+  }
+  .mobile .banner {
+    width:calc(100% * 1199 / 692);
+    margin-bottom:calc(-100% / 692);
+    /* Keep the light at left and the bottom edge. Fade out the printed title. */
+    --fade:linear-gradient(to right,#0009,transparent 18%),
+           linear-gradient(to top,#000 2%,transparent 26%);
+    -webkit-mask-image:var(--fade);
+    mask-image:var(--fade);
+  }
+  /* Only the blank margins meet here: 24 of 1021 rows below the frame,
+     18 of 976 above the paper. Neither fade reaches the artwork. */
+  .mobile .award {
+    position:relative;
+    -webkit-mask-image:linear-gradient(to top,transparent,#000 2.35%);
+    mask-image:linear-gradient(to top,transparent,#000 2.35%);
+  }
+  .mobile .letter {
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 1.84%);
+    mask-image:linear-gradient(to bottom,transparent,#000 1.84%);
+  }
+  .mobile::before,.mobile::after {
+    position:absolute;
+    z-index:1;
+    inset-inline:0;
+    transform:translateY(-50%);
+    text-align:center;
+    text-transform:uppercase;
+    white-space:nowrap;
+    pointer-events:none;
+    font:500 max(10px,2.9 * var(--unit))/1 system-ui,sans-serif;
+    color:#f6d28b;
+    letter-spacing:.19em;
+    padding-left:.19em;
+    text-shadow:0 1px 4px #080a09;
+    -webkit-text-size-adjust:100%;
+  }
+  .mobile::before {
+    content:"ACHIEVEMENT UNLOCKED · 2026";
+    top:calc(3.65 * var(--unit));
+  }
+  .mobile::after {
+    content:"Коллекция командных ачивок";
+    top:calc(7.85 * var(--unit));
+    font-size:max(8.25px,2.18 * var(--unit));
+    color:#fff0d7;
+    letter-spacing:.24em;
+    padding-left:.24em;
+  }
+}
